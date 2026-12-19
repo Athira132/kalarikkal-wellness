@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { OBJECTIVES, SITE_URL } from "@/data/kalarikkal";
 import { SectionHeading } from "@/components/GoldLeafOrnament";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
@@ -18,19 +19,13 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="bg-white">
-      {/* Page Header */}
-      <section className="py-14 sm:py-20 bg-[#EAF2E8]/60 border-b border-[#C5A46D]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              as="h1"
-              eyebrow="About Us"
-              title="A Holistic Approach to Better Living"
-              subtitle="Integrating traditional Ayurvedic wellness, therapeutic body care, fitness guidance, and mental well-being in Calicut."
-            />
-          </Reveal>
-        </div>
-      </section>
+      {/* Hero Banner */}
+      <PageHeroBanner
+        eyebrow="Kalarikkal"
+        title="About Us"
+        image="/images/sections/hero-about.jpg"
+        imageAlt="Traditional Ayurvedic wellness and natural surroundings at Kalarikkal"
+      />
 
       {/* Introduction & Philosophy */}
       <section className="py-16 sm:py-24">

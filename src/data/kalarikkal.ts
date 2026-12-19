@@ -19,6 +19,7 @@ export const BUSINESS_INFO = {
     "https://www.google.com/maps/search/?api=1&query=Potammal%2C+Kattukulangara%2C+Nellikod+P.O.%2C+Calicut%2C+Kerala+673016",
   mapsEmbedUrl:
     "https://maps.google.com/maps?q=Potammal%2C%20Kattukulangara%2C%20Nellikod%20P.O.%2C%20Calicut%2C%20Kerala%20673016&t=&z=15&ie=UTF8&iwloc=&output=embed",
+  digitalCardUrl: "https://www.vkard.pro/kalarikkal",
 };
 
 export interface ServiceItem {

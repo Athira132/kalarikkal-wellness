@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { GALLERY_IMAGES, SITE_URL } from "@/data/kalarikkal";
-import { SectionHeading } from "@/components/GoldLeafOrnament";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { GalleryGrid } from "@/components/GalleryGrid";
-import { Reveal } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -16,18 +15,12 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <div className="bg-white">
-      <section className="py-14 sm:py-20 bg-[#EAF2E8]/60 border-b border-[#C5A46D]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              as="h1"
-              eyebrow="Gallery"
-              title="Our Wellness Space"
-              subtitle="Photographs from Kalarikkal Wellness & Therapy Centre in Calicut."
-            />
-          </Reveal>
-        </div>
-      </section>
+      <PageHeroBanner
+        eyebrow="Inside Kalarikkal"
+        title="Gallery"
+        image="/images/sections/hero-gallery.jpg"
+        imageAlt="Natural Ayurvedic wellness ambience at Kalarikkal"
+      />
 
       <section className="py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

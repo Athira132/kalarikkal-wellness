@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Phone, ArrowRight } from "lucide-react";
 import { SERVICES, BUSINESS_INFO, SITE_URL } from "@/data/kalarikkal";
 import { SectionHeading } from "@/components/GoldLeafOrnament";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
@@ -21,19 +22,13 @@ export default function ServicesPage() {
 
   return (
     <div className="bg-white">
-      {/* Page Header */}
-      <section className="py-14 sm:py-20 bg-[#EAF2E8]/60 border-b border-[#C5A46D]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              as="h1"
-              eyebrow="Our Services"
-              title="Holistic Therapies & Wellness Care"
-              subtitle="Comprehensive physical wellness, traditional Ayurvedic therapies, and mental wellness counselling available at Kalarikkal."
-            />
-          </Reveal>
-        </div>
-      </section>
+      {/* Hero Banner */}
+      <PageHeroBanner
+        eyebrow="Holistic Care"
+        title="Our Services"
+        image="/images/sections/hero-services.jpg"
+        imageAlt="Ayurvedic therapy and physical wellness space at Kalarikkal"
+      />
 
       {/* Physical Wellness & Ayurvedic Therapies */}
       <section className="py-16 sm:py-20">

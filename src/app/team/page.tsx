@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Award, CheckCircle2, Quote, GraduationCap } from "lucide-react";
 import { TEAM_MEMBERS, SITE_URL } from "@/data/kalarikkal";
 import { SectionHeading } from "@/components/GoldLeafOrnament";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
@@ -17,19 +18,13 @@ export const metadata: Metadata = {
 export default function TeamPage() {
   return (
     <div className="bg-white">
-      {/* Page Header */}
-      <section className="py-14 sm:py-20 bg-[#EAF2E8]/60 border-b border-[#C5A46D]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              as="h1"
-              eyebrow="Our Team"
-              title="Experienced Wellness Professionals"
-              subtitle="Dedicated practitioners combining traditional Ayurvedic knowledge, therapeutic fitness, and mental wellness guidance."
-            />
-          </Reveal>
-        </div>
-      </section>
+      {/* Hero Banner */}
+      <PageHeroBanner
+        eyebrow="Practitioners"
+        title="Our Team"
+        image="/images/sections/hero-team.jpg"
+        imageAlt="Professional and peaceful wellness environment at Kalarikkal"
+      />
 
       {/* Detailed Team Profiles */}
       <section className="py-16 sm:py-24">
@@ -38,15 +33,15 @@ export default function TeamPage() {
             <Reveal key={member.id} delay={idx * 0.05}>
               <article className="bg-white rounded-3xl overflow-hidden border border-[#C5A46D]/40 shadow-sm">
                 <div className="grid grid-cols-1 lg:grid-cols-12">
-                  {/* Consistent Photograph Container */}
+                  {/* Consistent Photograph Container — uncropped with object-contain */}
                   <div className="lg:col-span-5 bg-[#EAF2E8] flex items-center justify-center p-6 sm:p-8">
-                    <div className="relative w-full max-w-[340px] aspect-[4/4] rounded-2xl overflow-hidden border-2 border-[#C5A46D]/60 shadow-sm bg-white">
+                    <div className="relative w-full max-w-[340px] aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#C5A46D]/60 shadow-sm bg-white p-2">
                       <Image
                         src={member.photo}
                         alt={member.photoAlt}
                         fill
                         sizes="(max-width: 1024px) 340px, 340px"
-                        className="object-cover object-top"
+                        className="object-contain p-2"
                       />
                     </div>
                   </div>

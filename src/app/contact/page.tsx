@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { MapPin, Phone, MessageCircle, Navigation } from "lucide-react";
+import { MapPin, Phone, MessageCircle, Navigation, CreditCard } from "lucide-react";
 import { BUSINESS_INFO, SITE_URL } from "@/data/kalarikkal";
-import { SectionHeading } from "@/components/GoldLeafOrnament";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
@@ -16,19 +16,13 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="bg-white">
-      {/* Page Header */}
-      <section className="py-14 sm:py-20 bg-[#EAF2E8]/60 border-b border-[#C5A46D]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              as="h1"
-              eyebrow="Contact Us"
-              title="Begin Your Wellness Journey"
-              subtitle="Reach out to Kalarikkal in Calicut by phone or WhatsApp, or visit our centre."
-            />
-          </Reveal>
-        </div>
-      </section>
+      {/* Hero Banner */}
+      <PageHeroBanner
+        eyebrow="Visit Us"
+        title="Contact Us"
+        image="/images/sections/hero-contact.jpg"
+        imageAlt="Welcoming wellness centre atmosphere at Kalarikkal Calicut"
+      />
 
       {/* Contact Details + Map */}
       <section className="py-16 sm:py-24">
@@ -111,6 +105,16 @@ export default function ContactPage() {
                   >
                     <Navigation className="w-4 h-4" aria-hidden="true" />
                     <span>Get Directions</span>
+                  </a>
+
+                  <a
+                    href={BUSINESS_INFO.digitalCardUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#164A32]/5 hover:bg-[#164A32] text-[#164A32] hover:text-white font-medium text-sm sm:text-base transition-colors border border-[#C5A46D]"
+                  >
+                    <CreditCard className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
+                    <span>View Digital Business Card</span>
                   </a>
                 </div>
               </div>

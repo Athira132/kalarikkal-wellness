@@ -28,7 +28,7 @@ export default function HomePage() {
   return (
     <div className="bg-white">
       {/* 1. Hero Section */}
-      <section className="relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] flex items-center overflow-hidden">
+      <section className="relative w-full min-h-[520px] sm:min-h-[75vh] lg:min-h-[87vh] flex items-center overflow-hidden">
         <Image
           src="/images/sections/hero-ayurveda.jpg"
           alt="Peaceful traditional Ayurvedic wellness sanctuary at Kalarikkal Calicut"
@@ -220,13 +220,13 @@ export default function HomePage() {
             {TEAM_MEMBERS.map((member, idx) => (
               <Reveal key={member.id} delay={idx * 0.08}>
                 <article className="h-full bg-white rounded-2xl overflow-hidden border border-[#C5A46D]/35 shadow-xs flex flex-col">
-                  <div className="relative aspect-[4/4] overflow-hidden bg-[#EAF2E8]">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[#F7FAF6] p-3">
                     <Image
                       src={member.photo}
                       alt={member.photoAlt}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover object-top"
+                      className="object-contain p-2"
                     />
                   </div>
                   <div className="p-6 flex-1 flex flex-col">
