@@ -39,8 +39,8 @@ export const SERVICES: ServiceItem[] = [
     title: "Fitness Consultant & Trainer",
     description:
       "Personalized fitness guidance focused on strength, flexibility, functional movement and physical well-being.",
-    image: "/images/sections/fitness-alignment.jpg",
-    imageAlt: "Therapeutic fitness consultation and functional movement space at Kalarikkal Calicut",
+    image: "/images/services/fitness-consultant.jpg",
+    imageAlt: "Fitness consultant guiding a client in functional movement at Kalarikkal Calicut",
     category: "physical",
     featured: true,
   },
@@ -49,8 +49,8 @@ export const SERVICES: ServiceItem[] = [
     title: "Ayurvedic Therapy",
     description:
       "Traditional Ayurvedic wellness practices focused on relaxation, physical comfort and overall well-being.",
-    image: "/images/sections/therapy-ayurveda.jpg",
-    imageAlt: "Traditional Ayurvedic therapy room with herbal oils and natural daylight",
+    image: "/images/services/ayurvedic-therapy.jpg",
+    imageAlt: "Traditional Ayurvedic therapy session with warm oil and stone care",
     category: "physical",
     featured: true,
   },
@@ -59,8 +59,8 @@ export const SERVICES: ServiceItem[] = [
     title: "Ayurvedic Neuro-Muscular Therapy",
     description:
       "Wellness techniques focused on muscular relaxation, flexibility and physical mobility.",
-    image: "/images/sections/therapy-marma.jpg",
-    imageAlt: "Ayurvedic neuro-muscular therapy studio with herbal poultices and wooden floor",
+    image: "/images/services/neuro-muscular.jpg",
+    imageAlt: "Ayurvedic neuro-muscular shoulder relaxation therapy",
     category: "physical",
     featured: true,
   },
@@ -69,8 +69,8 @@ export const SERVICES: ServiceItem[] = [
     title: "Bone Alignment Therapy",
     description:
       "Alignment-focused techniques supporting posture, body mechanics and comfortable movement.",
-    image: "/images/sections/fitness-alignment.jpg",
-    imageAlt: "Posture and bone alignment wellness environment at Kalarikkal Kozhikode",
+    image: "/images/services/bone-alignment.jpg",
+    imageAlt: "Practitioner guiding posture and bone alignment therapy",
     category: "physical",
   },
   {
@@ -78,8 +78,8 @@ export const SERVICES: ServiceItem[] = [
     title: "Bone Correction Techniques (BCT)",
     description:
       "Traditional body alignment practices focused on posture, body awareness and physical movement.",
-    image: "/images/sections/about-wellness.jpg",
-    imageAlt: "Traditional body alignment and wellness elements in natural lighting",
+    image: "/images/services/bone-correction.jpg",
+    imageAlt: "Manual body alignment and bone correction technique session",
     category: "physical",
   },
   {
@@ -87,8 +87,8 @@ export const SERVICES: ServiceItem[] = [
     title: "Marma Therapy",
     description:
       "A traditional Ayurvedic practice involving specific vital points of the body to encourage relaxation and well-being.",
-    image: "/images/sections/therapy-marma.jpg",
-    imageAlt: "Marma therapy and traditional Ayurvedic vital point wellness care in Kozhikode",
+    image: "/images/services/marma-therapy.jpg",
+    imageAlt: "Marma therapy vital point pressure technique in Kozhikode",
     category: "physical",
     featured: true,
   },
@@ -97,8 +97,8 @@ export const SERVICES: ServiceItem[] = [
     title: "Musculoskeletal Wellness",
     description:
       "Wellness-oriented approaches focused on muscular comfort, flexibility and joint mobility.",
-    image: "/images/sections/about-wellness.jpg",
-    imageAlt: "Musculoskeletal wellness and flexibility care at Kalarikkal",
+    image: "/images/services/musculoskeletal.jpg",
+    imageAlt: "Musculoskeletal wellness and gentle neck and head relaxation care",
     category: "physical",
   },
   {
@@ -127,8 +127,8 @@ export const SERVICES: ServiceItem[] = [
     title: "Mental Wellness Counselling",
     description:
       "Guidance focused on emotional balance and mental well-being.",
-    image: "/images/sections/counselling-calm.jpg",
-    imageAlt: "Mental wellness counselling space with natural light and greenery",
+    image: "/images/services/mental-wellness.jpg",
+    imageAlt: "Mental wellness counselling session with indoor greenery",
     category: "mental",
   },
   {
@@ -136,7 +136,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Stress Management",
     description:
       "Practical guidance for managing everyday stress and emotional pressure.",
-    image: "/images/sections/yoga-meditation.jpg",
+    image: "/images/sections/therapy-marma.jpg",
     imageAlt: "Calm space for stress management and relaxation guidance",
     category: "mental",
   },
@@ -145,7 +145,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Family & Relationship Counselling",
     description:
       "Supportive guidance for interpersonal and family concerns.",
-    image: "/images/sections/counselling-calm.jpg",
+    image: "/images/sections/hero-team.jpg",
     imageAlt: "Warm and private family and relationship counselling environment",
     category: "mental",
   },
@@ -154,7 +154,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Emotional Well-being & Personal Development",
     description:
       "Guidance focused on emotional awareness, confidence and personal growth.",
-    image: "/images/sections/counselling-calm.jpg",
+    image: "/images/sections/about-wellness.jpg",
     imageAlt: "Supportive setting for emotional well-being and personal development",
     category: "mental",
   },
@@ -173,8 +173,8 @@ export const SERVICES: ServiceItem[] = [
     title: "Mindfulness & Relaxation",
     description:
       "Practices focused on mental relaxation, awareness and emotional balance.",
-    image: "/images/sections/yoga-meditation.jpg",
-    imageAlt: "Mindfulness and relaxation practice space with natural foliage",
+    image: "/images/services/mindfulness-relaxation.jpg",
+    imageAlt: "Mindfulness and relaxation garden retreat with natural greenery",
     category: "mental",
   },
 ];
