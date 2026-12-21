@@ -120,7 +120,7 @@ export default function HomePage() {
                   href="/about"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#EAF2E8] hover:bg-[#164A32] text-[#164A32] hover:text-white font-medium text-sm transition-colors border border-[#C5A46D]/50"
                 >
-                  <span>Read More</span>
+                  <span>Read More About Kalarikkal</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </div>
