@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Award, CheckCircle2, Quote, GraduationCap } from "lucide-react";
+import { Award, CheckCircle2, Quote, GraduationCap, User } from "lucide-react";
 import { TEAM_MEMBERS, SITE_URL } from "@/data/kalarikkal";
 import { SectionHeading } from "@/components/GoldLeafOrnament";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
@@ -32,11 +32,11 @@ export default function TeamPage() {
           {TEAM_MEMBERS.map((member, idx) => (
             <Reveal key={member.id} delay={idx * 0.05}>
               <article className="bg-white rounded-3xl overflow-hidden border border-[#C5A46D]/40 shadow-sm">
-                <div className={member.photo ? "grid grid-cols-1 lg:grid-cols-12" : ""}>
+                <div className="grid grid-cols-1 lg:grid-cols-12">
                   {/* Consistent Photograph Container — uncropped with object-contain */}
-                  {member.photo && (
-                    <div className="lg:col-span-5 bg-[#EAF2E8] flex items-center justify-center p-6 sm:p-8">
-                      <div className="relative w-full max-w-[340px] aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#C5A46D]/60 shadow-sm bg-white p-2">
+                  <div className="lg:col-span-5 bg-[#EAF2E8] flex items-center justify-center p-6 sm:p-8">
+                    <div className="relative w-full max-w-[340px] aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#C5A46D]/60 shadow-sm bg-white p-2">
+                      {member.photo ? (
                         <Image
                           src={member.photo}
                           alt={member.photoAlt ?? member.name}
@@ -44,16 +44,21 @@ export default function TeamPage() {
                           sizes="(max-width: 1024px) 340px, 340px"
                           className="object-contain p-2"
                         />
-                      </div>
+                      ) : (
+                        <div className="w-full h-full rounded-xl border border-dashed border-[#C5A46D]/50 bg-[#EAF2E8]/45 flex flex-col items-center justify-center gap-3 text-center p-6">
+                          <div className="w-20 h-20 rounded-full bg-white border border-[#C5A46D]/40 flex items-center justify-center shadow-xs">
+                            <User className="w-10 h-10 text-[#164A32]/50" aria-hidden="true" />
+                          </div>
+                          <span className="text-xs font-medium tracking-wider uppercase text-[#4A5A50]/80">
+                            Photograph Coming Soon
+                          </span>
+                        </div>
+                      )}
                     </div>
-                  )}
+                  </div>
 
                   {/* Profile Details */}
-                  <div
-                    className={`${
-                      member.photo ? "lg:col-span-7 p-6 sm:p-10" : "p-8 sm:p-10 lg:p-12"
-                    } flex flex-col justify-center space-y-5`}
-                  >
+                  <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-5">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-2">
                         {member.qualifications.map((q) => (

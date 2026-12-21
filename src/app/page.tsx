@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Phone, MapPin, Award } from "lucide-react";
+import { ArrowRight, Phone, MapPin, Award, User } from "lucide-react";
 import {
   BUSINESS_INFO,
   SERVICES,
@@ -220,8 +220,8 @@ export default function HomePage() {
             {TEAM_MEMBERS.map((member, idx) => (
               <Reveal key={member.id} delay={idx * 0.08}>
                 <article className="h-full bg-white rounded-2xl overflow-hidden border border-[#C5A46D]/35 shadow-xs flex flex-col">
-                  {member.photo && (
-                    <div className="relative aspect-[4/5] overflow-hidden bg-[#F7FAF6] p-3">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[#F7FAF6] p-3">
+                    {member.photo ? (
                       <Image
                         src={member.photo}
                         alt={member.photoAlt ?? member.name}
@@ -229,15 +229,18 @@ export default function HomePage() {
                         sizes="(max-width: 768px) 100vw, 33vw"
                         className="object-contain p-2"
                       />
-                    </div>
-                  )}
-                  <div
-                    className={`p-6 flex-1 flex flex-col ${
-                      !member.photo
-                        ? "justify-center p-8 border-t-4 border-[#C5A46D]/70"
-                        : ""
-                    }`}
-                  >
+                    ) : (
+                      <div className="w-full h-full rounded-xl border border-dashed border-[#C5A46D]/50 bg-[#EAF2E8]/45 flex flex-col items-center justify-center gap-3 text-center p-4">
+                        <div className="w-16 h-16 rounded-full bg-white border border-[#C5A46D]/40 flex items-center justify-center shadow-xs">
+                          <User className="w-8 h-8 text-[#164A32]/50" aria-hidden="true" />
+                        </div>
+                        <span className="text-xs font-medium tracking-wider uppercase text-[#4A5A50]/80">
+                          Photograph Coming Soon
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-6 flex-1 flex flex-col">
                     <h3 className="font-serif text-2xl font-semibold text-[#164A32]">
                       {member.name}
                     </h3>
@@ -247,16 +250,7 @@ export default function HomePage() {
                     <p className="mt-1.5 text-sm font-medium text-[#164A32]/90">
                       {member.designation}
                     </p>
-                    {member.subRole && !member.photo && (
-                      <p className="mt-0.5 text-xs text-[#4A5A50]">
-                        {member.subRole}
-                      </p>
-                    )}
-                    <p
-                      className={`mt-3 text-sm text-[#4A5A50] leading-relaxed ${
-                        member.photo ? "flex-1" : ""
-                      }`}
-                    >
+                    <p className="mt-3 text-sm text-[#4A5A50] leading-relaxed flex-1">
                       {member.shortBio}
                     </p>
                   </div>
