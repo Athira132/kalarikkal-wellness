@@ -262,26 +262,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
 
 export const GALLERY_IMAGES = [
   {
-    id: "gallery-1",
-    src: "/images/gallery/gallery-1.jpg",
-    alt: "Kalarikkal wellness centre therapy and consultation environment",
-  },
-  {
-    id: "gallery-2",
-    src: "/images/gallery/gallery-2.jpg",
-    alt: "Traditional Ayurvedic wellness care at Kalarikkal Calicut",
-  },
-  {
-    id: "gallery-3",
-    src: "/images/gallery/gallery-3.jpg",
-    alt: "Holistic body wellness and therapeutic space at Kalarikkal",
-  },
-  {
-    id: "gallery-4",
-    src: "/images/gallery/gallery-4.jpg",
-    alt: "Ayurvedic therapy and traditional wellness session in Kozhikode",
-  },
-  {
     id: "gallery-5",
     src: "/images/gallery/gallery-5.jpg",
     alt: "Calm interior and wellness atmosphere at Kalarikkal",
