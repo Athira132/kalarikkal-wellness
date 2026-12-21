@@ -9,7 +9,7 @@ import { Reveal } from "@/components/MotionPrimitives";
 export const metadata: Metadata = {
   title: "Our Team",
   description:
-    "Meet the professionals at Kalarikkal Wellness Centre in Calicut — Dr. Narayana Prakas, Renjith P.N. (28 years of traditional experience), and Mini K.",
+    "Meet the professionals at Kalarikkal Wellness Centre in Calicut — Dr. Narayana Prakash, Renjith P.N. (28 years of traditional experience), and Mini K.",
   alternates: {
     canonical: `${SITE_URL}/team`,
   },
@@ -32,22 +32,28 @@ export default function TeamPage() {
           {TEAM_MEMBERS.map((member, idx) => (
             <Reveal key={member.id} delay={idx * 0.05}>
               <article className="bg-white rounded-3xl overflow-hidden border border-[#C5A46D]/40 shadow-sm">
-                <div className="grid grid-cols-1 lg:grid-cols-12">
+                <div className={member.photo ? "grid grid-cols-1 lg:grid-cols-12" : ""}>
                   {/* Consistent Photograph Container — uncropped with object-contain */}
-                  <div className="lg:col-span-5 bg-[#EAF2E8] flex items-center justify-center p-6 sm:p-8">
-                    <div className="relative w-full max-w-[340px] aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#C5A46D]/60 shadow-sm bg-white p-2">
-                      <Image
-                        src={member.photo}
-                        alt={member.photoAlt}
-                        fill
-                        sizes="(max-width: 1024px) 340px, 340px"
-                        className="object-contain p-2"
-                      />
+                  {member.photo && (
+                    <div className="lg:col-span-5 bg-[#EAF2E8] flex items-center justify-center p-6 sm:p-8">
+                      <div className="relative w-full max-w-[340px] aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#C5A46D]/60 shadow-sm bg-white p-2">
+                        <Image
+                          src={member.photo}
+                          alt={member.photoAlt ?? member.name}
+                          fill
+                          sizes="(max-width: 1024px) 340px, 340px"
+                          className="object-contain p-2"
+                        />
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* Profile Details */}
-                  <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-5">
+                  <div
+                    className={`${
+                      member.photo ? "lg:col-span-7 p-6 sm:p-10" : "p-8 sm:p-10 lg:p-12"
+                    } flex flex-col justify-center space-y-5`}
+                  >
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-2">
                         {member.qualifications.map((q) => (

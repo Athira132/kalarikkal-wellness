@@ -187,8 +187,8 @@ export interface TeamMember {
   subRole?: string;
   experience?: string;
   registrationNo?: string;
-  photo: string;
-  photoAlt: string;
+  photo?: string;
+  photoAlt?: string;
   shortBio: string;
   detailedBio: string;
   specializations?: string[];
@@ -197,13 +197,11 @@ export interface TeamMember {
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
-    id: "dr-narayana-prakas",
-    name: "Dr. Narayana Prakas",
+    id: "dr-narayana-prakash",
+    name: "Dr. Narayana Prakash",
     qualifications: ["BAM", "DAT", "DYMT", "MD"],
     designation: "Retd. Govt. Medical Officer",
     subRole: "Deputy Medical Superintendent, Govt. Kerala",
-    photo: "/images/team/dr-narayana-prakas.jpg",
-    photoAlt: "Dr. Narayana Prakas - BAM, DAT, DYMT, MD at Kalarikkal Wellness Centre",
     shortBio:
       "Professional therapeutic and wellness services focused on physical comfort, muscle relaxation, mobility and personalized care.",
     detailedBio:

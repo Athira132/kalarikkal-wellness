@@ -220,16 +220,24 @@ export default function HomePage() {
             {TEAM_MEMBERS.map((member, idx) => (
               <Reveal key={member.id} delay={idx * 0.08}>
                 <article className="h-full bg-white rounded-2xl overflow-hidden border border-[#C5A46D]/35 shadow-xs flex flex-col">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-[#F7FAF6] p-3">
-                    <Image
-                      src={member.photo}
-                      alt={member.photoAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-contain p-2"
-                    />
-                  </div>
-                  <div className="p-6 flex-1 flex flex-col">
+                  {member.photo && (
+                    <div className="relative aspect-[4/5] overflow-hidden bg-[#F7FAF6] p-3">
+                      <Image
+                        src={member.photo}
+                        alt={member.photoAlt ?? member.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-contain p-2"
+                      />
+                    </div>
+                  )}
+                  <div
+                    className={`p-6 flex-1 flex flex-col ${
+                      !member.photo
+                        ? "justify-center p-8 border-t-4 border-[#C5A46D]/70"
+                        : ""
+                    }`}
+                  >
                     <h3 className="font-serif text-2xl font-semibold text-[#164A32]">
                       {member.name}
                     </h3>
@@ -239,7 +247,16 @@ export default function HomePage() {
                     <p className="mt-1.5 text-sm font-medium text-[#164A32]/90">
                       {member.designation}
                     </p>
-                    <p className="mt-3 text-sm text-[#4A5A50] leading-relaxed flex-1">
+                    {member.subRole && !member.photo && (
+                      <p className="mt-0.5 text-xs text-[#4A5A50]">
+                        {member.subRole}
+                      </p>
+                    )}
+                    <p
+                      className={`mt-3 text-sm text-[#4A5A50] leading-relaxed ${
+                        member.photo ? "flex-1" : ""
+                      }`}
+                    >
                       {member.shortBio}
                     </p>
                   </div>
