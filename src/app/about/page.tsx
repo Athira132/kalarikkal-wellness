@@ -40,7 +40,7 @@ export default function AboutPage() {
       {/* Hero Banner */}
       <PageHeroBanner
         eyebrow="Kalarikkal"
-        title="About Us"
+        title="About Kalarikkal"
         image="/images/sections/hero-about.jpg"
         imageAlt="Traditional Ayurvedic wellness and natural surroundings at Kalarikkal"
       />
