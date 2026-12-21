@@ -230,13 +230,10 @@ export default function HomePage() {
                         className="object-contain p-2"
                       />
                     ) : (
-                      <div className="w-full h-full rounded-xl border border-dashed border-[#C5A46D]/50 bg-[#EAF2E8]/45 flex flex-col items-center justify-center gap-3 text-center p-4">
+                      <div className="w-full h-full rounded-xl border border-dashed border-[#C5A46D]/50 bg-[#EAF2E8]/45 flex items-center justify-center p-4">
                         <div className="w-16 h-16 rounded-full bg-white border border-[#C5A46D]/40 flex items-center justify-center shadow-xs">
                           <User className="w-8 h-8 text-[#164A32]/50" aria-hidden="true" />
                         </div>
-                        <span className="text-xs font-medium tracking-wider uppercase text-[#4A5A50]/80">
-                          Photograph Coming Soon
-                        </span>
                       </div>
                     )}
                   </div>
