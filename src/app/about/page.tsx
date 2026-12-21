@@ -3,22 +3,40 @@ import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { OBJECTIVES, SITE_URL } from "@/data/kalarikkal";
+import { getBreadcrumbJsonLd } from "@/lib/schema";
 import { SectionHeading } from "@/components/GoldLeafOrnament";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: {
+    absolute: "About Kalarikkal | Holistic Wellness Centre in Kozhikode",
+  },
   description:
-    "Learn about Kalarikkal Wellness & Therapy Centre in Calicut — integrating traditional Ayurvedic wellness, therapeutic body care, functional fitness, and mental wellness counselling.",
+    "Learn about Kalarikkal's approach to traditional Ayurvedic therapy, physical wellness, therapeutic fitness and mental well-being in Kozhikode.",
   alternates: {
     canonical: `${SITE_URL}/about`,
+  },
+  openGraph: {
+    title: "About Kalarikkal | Holistic Wellness Centre in Kozhikode",
+    description:
+      "Learn about Kalarikkal's approach to traditional Ayurvedic therapy, physical wellness, therapeutic fitness and mental well-being in Kozhikode.",
+    url: `${SITE_URL}/about`,
   },
 };
 
 export default function AboutPage() {
+  const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "About Us", path: "/about" },
+  ]);
+
   return (
     <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Hero Banner */}
       <PageHeroBanner
         eyebrow="Kalarikkal"
@@ -39,15 +57,15 @@ export default function AboutPage() {
               />
               <div className="space-y-4 text-base text-[#4A5A50] leading-relaxed">
                 <p>
-                  Kalarikkal is a dedicated wellness and therapy centre in Calicut rooted in
-                  traditional Ayurvedic wellness practices, therapeutic body care, and
-                  mindful living.
+                  Kalarikkal is a holistic wellness centre in Potammal, Nellikode,
+                  Calicut, rooted in traditional Ayurvedic wellness practices,
+                  therapeutic body care, and mindful living.
                 </p>
                 <p>
                   We believe true well-being brings together both physical comfort and
-                  mental balance. Our approach combines traditional Ayurvedic therapies,
-                  neuro-muscular and alignment techniques, functional fitness guidance,
-                  and supportive mental wellness counselling.
+                  mental balance. Our approach in Kozhikode combines traditional Ayurvedic
+                  therapies, neuro-muscular and bone alignment techniques, therapeutic
+                  fitness training, and supportive psychological counselling.
                 </p>
                 <p>
                   Every individual has unique physical and emotional needs. At Kalarikkal,
@@ -117,13 +135,19 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-12 flex flex-wrap justify-center gap-4">
             <Link
               href="/services"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#164A32] hover:bg-[#0F3624] text-white font-medium text-sm sm:text-base transition-colors border border-[#C5A46D]/40"
             >
-              <span>Explore Our Services</span>
+              <span>Explore Our Ayurvedic Services</span>
               <ArrowRight className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-[#164A32] text-[#164A32] hover:text-white font-medium text-sm sm:text-base transition-colors border border-[#C5A46D]/60"
+            >
+              <span>Contact Kalarikkal</span>
             </Link>
           </div>
         </div>

@@ -4,7 +4,8 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { StickyContactButtons } from "@/components/StickyContactButtons";
-import { BUSINESS_INFO, SITE_URL } from "@/data/kalarikkal";
+import { SITE_URL } from "@/data/kalarikkal";
+import { getGlobalJsonLd } from "@/lib/schema";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -20,67 +21,71 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const isPreview = process.env.VERCEL_ENV === "preview";
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Kalarikkal | Ayurvedic Wellness & Therapy Centre in Calicut",
-    template: "%s | Kalarikkal Wellness Centre, Calicut",
+    default: "Ayurvedic Therapy & Wellness Centre in Calicut | Kalarikkal",
+    template: "%s",
   },
   description:
-    "Kalarikkal is a traditional Ayurvedic wellness centre in Calicut offering Marma therapy, Ayurvedic neuro-muscular therapy, bone alignment, fitness consultation, yoga, meditation, and mental wellness counselling.",
+    "Discover Ayurvedic therapy, Marma therapy, bone alignment, fitness training and mental wellness counselling at Kalarikkal in Nellikode, Calicut.",
   keywords: [
-    "Ayurvedic wellness centre in Calicut",
+    "Ayurvedic therapy in Calicut",
+    "Ayurvedic therapy in Kozhikode",
+    "Marma therapy in Calicut",
     "Marma therapy in Kozhikode",
+    "Bone alignment therapy in Calicut",
     "Ayurvedic neuro-muscular therapy in Calicut",
-    "Fitness consultant in Calicut",
-    "Bone alignment therapy in Kozhikode",
+    "Wellness centre in Calicut",
+    "Holistic wellness centre in Kozhikode",
     "Mental wellness counselling in Calicut",
-    "Yoga and meditation in Kozhikode",
-    "Kalarikkal wellness centre",
+    "Fitness consultant in Calicut",
   ],
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
     siteName: "Kalarikkal",
-    title: "Kalarikkal | Traditional Wisdom. Holistic Wellness.",
+    title: "Ayurvedic Therapy & Wellness Centre in Calicut | Kalarikkal",
     description:
-      "Traditional Ayurvedic therapies, neuro-muscular care, bone alignment, fitness guidance, and mental wellness counselling in Calicut, Kerala.",
+      "Discover Ayurvedic therapy, Marma therapy, bone alignment, fitness training and mental wellness counselling at Kalarikkal in Nellikode, Calicut.",
     images: [
       {
         url: "/images/sections/hero-ayurveda.jpg",
         width: 1200,
         height: 675,
-        alt: "Kalarikkal Wellness & Therapy Centre in Calicut",
+        alt: "Kalarikkal wellness centre in Calicut",
       },
     ],
   },
-  robots: {
-    index: true,
-    follow: true,
+  twitter: {
+    card: "summary_large_image",
+    title: "Ayurvedic Therapy & Wellness Centre in Calicut | Kalarikkal",
+    description:
+      "Discover Ayurvedic therapy, Marma therapy, bone alignment, fitness training and mental wellness counselling at Kalarikkal in Nellikode, Calicut.",
+    images: ["/images/sections/hero-ayurveda.jpg"],
   },
-};
-
-const localBusinessJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "HealthAndBeautyBusiness",
-  name: BUSINESS_INFO.fullName,
-  description:
-    "Traditional Ayurvedic wellness practices, therapeutic body care, fitness guidance, yoga, meditation, and mental wellness counselling in Calicut, Kerala.",
-  url: SITE_URL,
-  telephone: BUSINESS_INFO.phoneDisplay,
-  image: `${SITE_URL}/images/logo.jpg`,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Potammal, Kattukulangara, Nellikod P.O.",
-    addressLocality: "Calicut",
-    addressRegion: "Kerala",
-    postalCode: "673016",
-    addressCountry: "IN",
-  },
+  robots: isPreview
+    ? { index: false, follow: false }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      },
+  ...(googleVerification ? { verification: { google: googleVerification } } : {}),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const globalJsonLd = getGlobalJsonLd();
+
   return (
     <html
       lang="en"
@@ -89,7 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-white text-[#1A2A21] selection:bg-[#164A32] selection:text-white">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
         />
         <Navbar />
         <main className="flex-1">{children}</main>

@@ -1,29 +1,53 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Award, CheckCircle2, Quote, GraduationCap, User } from "lucide-react";
+import Link from "next/link";
+import { Award, CheckCircle2, Quote, GraduationCap, User, ArrowRight } from "lucide-react";
 import { TEAM_MEMBERS, SITE_URL } from "@/data/kalarikkal";
+import { getBreadcrumbJsonLd, getTeamJsonLd } from "@/lib/schema";
 import { SectionHeading } from "@/components/GoldLeafOrnament";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
-  title: "Our Team",
+  title: {
+    absolute: "Our Wellness Professionals in Calicut | Kalarikkal",
+  },
   description:
-    "Meet the professionals at Kalarikkal Wellness Centre in Calicut — Dr. Narayana Prakash, Renjith P.N. (28 years of traditional experience), and Mini K.",
+    "Meet Renjith P.N., Dr. Narayana Prakash and Mini K., the professionals at Kalarikkal, offering Ayurvedic wellness, fitness and counselling services.",
   alternates: {
     canonical: `${SITE_URL}/team`,
+  },
+  openGraph: {
+    title: "Our Wellness Professionals in Calicut | Kalarikkal",
+    description:
+      "Meet Renjith P.N., Dr. Narayana Prakash and Mini K., the professionals at Kalarikkal, offering Ayurvedic wellness, fitness and counselling services.",
+    url: `${SITE_URL}/team`,
   },
 };
 
 export default function TeamPage() {
+  const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Our Team", path: "/team" },
+  ]);
+  const teamJsonLd = getTeamJsonLd();
+
   return (
     <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(teamJsonLd) }}
+      />
       {/* Hero Banner */}
       <PageHeroBanner
-        eyebrow="Practitioners"
-        title="Our Team"
+        eyebrow="Practitioners in Calicut"
+        title="Meet Our Wellness Professionals"
         image="/images/sections/hero-team.jpg"
-        imageAlt="Professional and peaceful wellness environment at Kalarikkal"
+        imageAlt="Professional and peaceful wellness environment at Kalarikkal Calicut"
       />
 
       {/* Detailed Team Profiles */}
@@ -132,6 +156,18 @@ export default function TeamPage() {
                           &ldquo;{member.quote}&rdquo;
                         </p>
                       </blockquote>
+                    )}
+
+                    {member.serviceAnchor && (
+                      <div className="pt-2">
+                        <Link
+                          href={member.serviceAnchor}
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#164A32] hover:text-[#C5A46D] transition-colors"
+                        >
+                          <span>Learn More About Our Wellness Services</span>
+                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </Link>
+                      </div>
                     )}
                   </div>
                 </div>

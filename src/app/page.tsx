@@ -13,11 +13,19 @@ import { GoldLeafOrnament, SectionHeading } from "@/components/GoldLeafOrnament"
 import { Reveal } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
-  title: "Kalarikkal | Ayurvedic Wellness & Therapy Centre in Calicut",
+  title: {
+    absolute: "Ayurvedic Therapy & Wellness Centre in Calicut | Kalarikkal",
+  },
   description:
-    "Discover traditional Ayurvedic therapies, Marma therapy, Ayurvedic neuro-muscular therapy, bone alignment, fitness consultation, yoga, meditation, and mental wellness counselling at Kalarikkal in Calicut.",
+    "Discover Ayurvedic therapy, Marma therapy, bone alignment, fitness training and mental wellness counselling at Kalarikkal in Nellikode, Calicut.",
   alternates: {
     canonical: SITE_URL,
+  },
+  openGraph: {
+    title: "Ayurvedic Therapy & Wellness Centre in Calicut | Kalarikkal",
+    description:
+      "Discover Ayurvedic therapy, Marma therapy, bone alignment, fitness training and mental wellness counselling at Kalarikkal in Nellikode, Calicut.",
+    url: SITE_URL,
   },
 };
 
@@ -51,14 +59,13 @@ export default function HomePage() {
             </div>
 
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.1] tracking-tight">
-              Traditional Wisdom.
-              <span className="block text-[#EAF2E8] mt-1">Holistic Wellness.</span>
+              Ayurvedic Therapy &amp; Holistic Wellness in Calicut
             </h1>
 
             <p className="mt-6 text-base sm:text-lg text-white/90 leading-relaxed max-w-xl">
               Discover a balanced approach to physical and mental well-being through
-              traditional Ayurvedic therapies, therapeutic fitness and personalized
-              wellness care.
+              traditional Ayurvedic therapies, Marma therapy, therapeutic fitness and
+              personalized wellness care in Potammal, Nellikode, Kozhikode.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -66,14 +73,14 @@ export default function HomePage() {
                 href="/services"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#164A32] hover:bg-[#0F3624] text-white font-medium text-sm sm:text-base transition-colors border border-[#C5A46D]/60 shadow-md"
               >
-                <span>Explore Our Services</span>
+                <span>Explore Our Ayurvedic Services</span>
                 <ArrowRight className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
               </Link>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/95 hover:bg-white text-[#164A32] font-medium text-sm sm:text-base transition-colors shadow-md"
               >
-                <span>Contact Us</span>
+                <span>Contact Kalarikkal</span>
               </Link>
             </div>
           </div>
@@ -103,9 +110,10 @@ export default function HomePage() {
                 align="left"
               />
               <p className="text-base sm:text-lg text-[#4A5A50] leading-relaxed">
-                Kalarikkal brings together traditional Ayurvedic wellness practices,
-                therapeutic body care, fitness guidance and mental wellness counselling
-                to support a healthier and more balanced lifestyle.
+                Located in Potammal, Nellikode, Calicut, Kalarikkal brings together
+                traditional Ayurvedic wellness practices, therapeutic body care, fitness
+                guidance and mental wellness counselling to support a healthier and more
+                balanced lifestyle across Kozhikode.
               </p>
               <div className="pt-2">
                 <Link
@@ -198,7 +206,7 @@ export default function HomePage() {
               href="/services"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#164A32] hover:bg-[#0F3624] text-white font-medium text-sm sm:text-base transition-colors border border-[#C5A46D]/40"
             >
-              <span>View All Services</span>
+              <span>Explore Our Ayurvedic Services</span>
               <ArrowRight className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
             </Link>
           </div>
@@ -261,7 +269,7 @@ export default function HomePage() {
               href="/team"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#164A32] text-[#164A32] hover:text-white font-medium text-sm transition-colors border border-[#C5A46D]/60"
             >
-              <span>View Full Profiles</span>
+              <span>Meet Our Wellness Professionals</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
@@ -337,7 +345,7 @@ export default function HomePage() {
                 href="/contact"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-transparent hover:bg-white/10 text-white font-medium text-sm sm:text-base transition-colors border border-[#C5A46D]/70"
               >
-                <span>Contact Details</span>
+                <span>Contact Kalarikkal</span>
                 <ArrowRight className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
               </Link>
             </div>

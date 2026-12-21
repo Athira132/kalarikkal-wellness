@@ -1,25 +1,43 @@
 import type { Metadata } from "next";
 import { MapPin, Phone, MessageCircle, Navigation, CreditCard } from "lucide-react";
 import { BUSINESS_INFO, SITE_URL } from "@/data/kalarikkal";
+import { getBreadcrumbJsonLd } from "@/lib/schema";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: {
+    absolute: "Contact Kalarikkal | Potammal, Nellikode, Calicut",
+  },
   description:
-    "Contact Kalarikkal Wellness & Therapy Centre in Potammal, Kattukulangara, Nellikod P.O., Calicut, Kerala – 673016. Call +91 97472 46344 or reach us on WhatsApp.",
+    "Contact Kalarikkal in Potammal, Nellikode, Calicut for Ayurvedic therapy, fitness and wellness enquiries. Call +91 97472 46344.",
   alternates: {
     canonical: `${SITE_URL}/contact`,
+  },
+  openGraph: {
+    title: "Contact Kalarikkal | Potammal, Nellikode, Calicut",
+    description:
+      "Contact Kalarikkal in Potammal, Nellikode, Calicut for Ayurvedic therapy, fitness and wellness enquiries. Call +91 97472 46344.",
+    url: `${SITE_URL}/contact`,
   },
 };
 
 export default function ContactPage() {
+  const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Contact Us", path: "/contact" },
+  ]);
+
   return (
     <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Hero Banner */}
       <PageHeroBanner
-        eyebrow="Visit Us"
-        title="Contact Us"
+        eyebrow="Visit Us in Potammal, Nellikode"
+        title="Contact Kalarikkal"
         image="/images/sections/hero-contact.jpg"
         imageAlt="Welcoming wellness centre atmosphere at Kalarikkal Calicut"
       />
