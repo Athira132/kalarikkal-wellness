@@ -248,6 +248,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     qualifications: ["BAM", "DAT", "DYMT", "MD"],
     designation: "Retd. Govt. Medical Officer",
     subRole: "Deputy Medical Superintendent, Govt. Kerala",
+    photo: "/images/team/dr-narayana-prakas.jpg",
+    photoAlt:
+      "Dr. Narayana Prakash – Retd. Govt. Medical Officer (BAM, DAT, DYMT, MD) at Kalarikkal Wellness Centre",
     shortBio:
       "Professional therapeutic and wellness services focused on physical comfort, muscle relaxation, mobility and personalized care.",
     detailedBio:
